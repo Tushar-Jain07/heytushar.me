@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FiMail, FiPhone, FiCalendar, FiMapPin, FiChevronDown } from 'react-icons/fi';
-import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 
 export default function Sidebar() {
   const [showContacts, setShowContacts] = useState(false);
@@ -99,7 +100,7 @@ export default function Sidebar() {
           </li>
           <li>
             <a href="https://x.com/TusharJain6002" target="_blank" rel="noreferrer" className="text-text-secondary hover:text-text-primary transition-colors">
-              <FaTwitter className="w-5 h-5" />
+              <FaXTwitter className="w-5 h-5" />
             </a>
           </li>
         </ul>
