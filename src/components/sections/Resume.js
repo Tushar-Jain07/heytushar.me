@@ -1,28 +1,38 @@
 import React from 'react';
+import {
+  SiJavascript,
+  SiTypescript,
+  SiPython,
+  SiNextdotjs,
+  SiReact,
+  SiNodedotjs,
+  SiTailwindcss,
+  SiMongodb,
+  SiPostgresql,
+  SiGit,
+  SiC,
+  SiCplusplus,
+} from 'react-icons/si';
+import { FaDatabase, FaJava, FaServer } from 'react-icons/fa';
+import { skillCategories } from '../../data/skills';
 
-const skills = [
-  { abbr: 'JS',  label: 'JavaScript',  icon: null, color: '#f7df1e' },
-  { abbr: 'TS',  label: 'TypeScript',  icon: null, color: '#3178c6' },
-  { abbr: 'PY',  label: 'Python',      icon: null, color: '#f0c040' },
-  { abbr: 'NX',  label: 'Next.js',     icon: null, color: '#f0c040' },
-  {
-    abbr: null,
-    label: 'React',
-    color: '#61dafb',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-7 h-7" fill="currentColor">
-        <path d="M12 10.11A1.87 1.87 0 1 1 10.13 12 1.88 1.88 0 0 1 12 10.11zm0-8.6c3.1 0 5.67 4.84 5.67 10.49 0 5.65-2.57 10.49-5.67 10.49S6.33 17.65 6.33 12C6.33 6.35 8.9 1.51 12 1.51zM4.22 6.75A33.67 33.67 0 0 1 7.1 8.06 33.4 33.4 0 0 1 6.28 12a33.4 33.4 0 0 1 .82 3.94A33.67 33.67 0 0 1 4.22 17.25C2.12 15.71.75 13.93.75 12s1.37-3.71 3.47-5.25zm15.56 0C21.88 8.29 23.25 10.07 23.25 12s-1.37 3.71-3.47 5.25a33.67 33.67 0 0 1-2.88-1.31A33.4 33.4 0 0 1 17.72 12a33.4 33.4 0 0 1-.82-3.94 33.67 33.67 0 0 1 2.88-1.31z"/>
-      </svg>
-    )
-  },
-  { abbr: 'NJ',  label: 'Node.js',     icon: null, color: '#68a063' },
-  { abbr: 'TW',  label: 'Tailwind CSS',icon: null, color: '#f0c040' },
-  { abbr: 'SQL', label: 'SQL',         icon: null, color: '#f0c040' },
-  { abbr: 'MDB', label: 'MongoDB',     icon: null, color: '#f0c040' },
-  { abbr: 'PG',  label: 'PostgreSQL',  icon: null, color: '#f0c040' },
-  { abbr: 'API', label: 'REST APIs',   icon: null, color: '#f0c040' },
-  { abbr: 'GIT', label: 'Git',         icon: null, color: '#f05032' },
-];
+const SKILL_META = {
+  JavaScript:  { icon: SiJavascript,  color: '#f7df1e' },
+  TypeScript:  { icon: SiTypescript,  color: '#58a6ff' },
+  Python:      { icon: SiPython,      color: '#6bb8f0' },
+  C:           { icon: SiC,           color: '#cbd5e1' },
+  'C++':       { icon: SiCplusplus,   color: '#6fa8ff' },
+  Java:        { icon: FaJava,        color: '#f8a84b' },
+  React:       { icon: SiReact,       color: '#61dafb' },
+  'Next.js':   { icon: SiNextdotjs,   color: '#fafafa' },
+  TailwindCSS: { icon: SiTailwindcss, color: '#38bdf8', label: 'Tailwind CSS' },
+  'Node.js':   { icon: SiNodedotjs,   color: '#80cc6e' },
+  'REST APIs': { icon: FaServer,      color: '#ffdb70' },
+  SQL:         { icon: FaDatabase,    color: '#ffdb70' },
+  MongoDB:     { icon: SiMongodb,     color: '#5ec96e' },
+  PostgreSQL:  { icon: SiPostgresql,  color: '#7ab0f5' },
+  Git:         { icon: SiGit,         color: '#f56c4d' },
+};
 
 export default function Resume() {
   return (
@@ -152,26 +162,36 @@ export default function Resume() {
 
       {/* My Skills Section */}
       <section>
-        <h2 className="text-xl font-bold text-text-primary mb-6">My Skills</h2>
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
-          {skills.map((skill, i) => (
-            <div
-              key={i}
-              className="group bg-[#2b2b2c]/60 border border-cardBorder rounded-2xl p-4 flex flex-col items-center gap-2 hover:border-accent/40 hover:bg-[#2b2b2c] transition-all duration-300 cursor-default"
-            >
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center text-sm font-bold shadow-inner"
-                style={{ background: 'rgba(255,255,255,0.05)', color: skill.color }}
-              >
-                {skill.icon ? (
-                  <span style={{ color: skill.color }}>{skill.icon}</span>
-                ) : (
-                  <span className="tracking-wide text-xs md:text-sm">{skill.abbr}</span>
-                )}
+        <h3 className="text-xl font-bold text-text-primary mb-6">My Skills</h3>
+        <div className="space-y-6">
+          {skillCategories.map((category) => (
+            <div key={category.name}>
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">
+                {category.name}
+              </h4>
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+                {category.items.map((skill) => {
+                  const meta = SKILL_META[skill] || { icon: FaServer, color: '#ffdb70' };
+                  const Icon = meta.icon;
+                  const displayLabel = meta.label || skill;
+                  return (
+                    <div
+                      key={skill}
+                      className="group bg-[#2b2b2c]/60 border border-cardBorder rounded-2xl p-3 flex flex-col items-center justify-start gap-2 hover:border-accent/40 hover:bg-[#2b2b2c] transition-all duration-300 cursor-default"
+                    >
+                      <div
+                        className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-white/10 shadow-inner"
+                        style={{ color: meta.color }}
+                      >
+                        <Icon className="w-6 h-6" aria-hidden="true" />
+                      </div>
+                      <span className="text-text-secondary text-[11px] sm:text-xs text-center leading-tight whitespace-nowrap group-hover:text-text-primary transition-colors">
+                        {displayLabel}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
-              <span className="text-text-secondary text-xs text-center leading-tight group-hover:text-text-primary transition-colors">
-                {skill.label}
-              </span>
             </div>
           ))}
         </div>
