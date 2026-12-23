@@ -1,3 +1,4 @@
+import Head from 'next/head';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
@@ -9,30 +10,35 @@ export default function Custom404() {
   }, []);
 
   return (
-    <div className="min-h-screen hero-gradient text-white flex items-center justify-center">
-      <div className={`text-center px-4 transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-        <h1 className="text-9xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">
-          404
-        </h1>
-        <p className="text-2xl text-gray-300 mb-2">Page not found</p>
-        <p className="text-gray-400 mb-8 max-w-md mx-auto">
-          The page you&apos;re looking for doesn&apos;t exist or has been moved.
-        </p>
-        <div className="flex gap-4 justify-center">
-          <Link
-            href="/#home"
-            className="bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors"
-          >
-            Go Home
-          </Link>
-          <Link
-            href="/#contact"
-            className="bg-gray-700 text-white px-8 py-3 rounded-lg hover:bg-gray-600 transition-colors"
-          >
-            Contact Me
-          </Link>
+    <>
+      <Head>
+        <title>404 — Page Not Found | Tushar Jain</title>
+      </Head>
+      <div className="min-h-screen w-full bg-background text-text-primary flex items-center justify-center p-4">
+        <div className={`glass-card px-8 py-12 md:px-14 md:py-16 max-w-lg w-full mx-auto text-center transition-all duration-700 ${mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+          <h1 className="text-8xl md:text-9xl font-bold mb-4 text-accent">
+            404
+          </h1>
+          <p className="text-2xl font-semibold text-text-primary mb-2">Page not found</p>
+          <p className="text-text-secondary mb-8 max-w-md mx-auto">
+            The page you&apos;re looking for doesn&apos;t exist or has been moved.
+          </p>
+          <div className="flex flex-wrap gap-4 justify-center">
+            <Link
+              href="/#about"
+              className="bg-accent text-background font-semibold px-8 py-3 rounded-xl hover:bg-accent-hover transition-colors"
+            >
+              Go Home
+            </Link>
+            <Link
+              href="/#contact"
+              className="bg-[#2b2b2c] text-text-primary border border-cardBorder px-8 py-3 rounded-xl hover:border-accent hover:text-accent transition-colors"
+            >
+              Contact Me
+            </Link>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

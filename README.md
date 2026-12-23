@@ -1,136 +1,89 @@
 # Tushar Jain - Full Stack Developer Portfolio
 
-## Description
-A modern, responsive portfolio website built with Next.js, React, and Tailwind CSS. Features smooth animations, mobile-friendly navigation, and comprehensive SEO optimization.
+A responsive dark/gold portfolio website built with Next.js, React, and Tailwind CSS. Features a sticky sidebar, URL-synced tab navigation, category-filtered projects, categorized skills with real tech icons, a Web3Forms-powered contact form, and PWA support.
 
 ## Features
-✨ **User Experience**
-- Fully responsive design for all devices (mobile, tablet, desktop)
-- Mobile hamburger menu with smooth transitions
-- Smooth scroll animations with Intersection Observer API
-- Fade-in effects for sections as they enter viewport
-- Scroll-to-top button for easy navigation
 
-📧 **Contact Form**
-- Interactive contact form with validation
-- Real-time error feedback
-- Email integration (mailto fallback)
+- **Responsive Sidebar & Tab Layout** — Sticky profile card on desktop with collapsible contact details on mobile; tabs (`About`, `Resume`, `Portfolio`, `Contact`) synced to URL hashes (`#about`, `#resume`, `#portfolio`, `#contact`) with browser Back/Forward support.
+- **Interactive Portfolio** — Category filtering (`All`, `Web Design`, `Applications`, `Web Development`), empty state handling, desktop hover overlays, and always-visible **Code** / **Live Demo** links for touch and keyboard users.
+- **Unified Skills & Resume** — Categorized skill cards powered by a single data source (`src/data/skills.js`) with `react-icons` logos, education timeline, and direct PDF resume download.
+- **Contact Form** — Form delivery via Web3Forms with inline success/error feedback and an embedded Ahmedabad map.
+- **SEO, Performance & Accessibility** — Server-rendered HTML, consolidated Open Graph/Twitter metadata with a `1200×630` PNG preview, optimized WebP avatar via `next/image`, ARIA labels/roles, `prefers-reduced-motion` support, and a service worker that guards against caching error responses.
 
-🎨 **Design**
-- Modern gradient hero section
-- Clean, professional UI with Tailwind CSS
-- Consistent color scheme and typography
-- Accessibility-focused design
+## Tech Stack
 
-🚀 **Performance & SEO**
-- Comprehensive meta tags (Open Graph, Twitter Cards)
-- Progressive Web App (PWA) support with manifest
-- Optimized for search engines (robots.txt, sitemap.xml)
-- Fast loading with Next.js optimization
-- Image optimization ready
+- **Framework:** Next.js 14.2 (Pages Router)
+- **UI & Styling:** React 18.3, Tailwind CSS 3.4, `react-icons`
+- **Analytics & Deployment:** Vercel Analytics, Vercel
+- **Testing:** Jest 30, React Testing Library
 
-## Technologies Used
-- **Framework:** Next.js 14.2
-- **UI Library:** React 18.3
-- **Styling:** Tailwind CSS 3.4
-- **Animation:** Framer Motion 11.11
-- **3D Graphics:** Three.js (optional)
-- **Build Tool:** Node.js
+## Getting Started
 
-## Setup and Installation
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-To get a local copy up and running, follow these simple steps.
+2. **Configure environment variables:**
+   Copy `.env.example` to `.env.local` and set your Web3Forms key:
+   ```bash
+   NEXT_PUBLIC_WEB3FORMS_KEY=your_web3forms_access_key_here
+   ```
 
-### Prerequisites
-- Node.js (LTS version recommended)
-- npm or yarn
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000).
 
-### Installation
-
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/Tushar-Jain07/heytushar.me.git
-    cd heytushar.me
-    ```
-2.  **Install dependencies:**
-    If using npm:
-    ```bash
-    npm install
-    ```
-    If using yarn:
-    ```bash
-    yarn install
-    ```
-
-## Usage
-
-To run the development server:
+## Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
+npm run dev      # Start development server
+npm run build    # Create production build
+npm run start    # Start production server
+npm run lint     # Run ESLint
+npm test         # Run Jest in watch mode
+npm run test:ci  # Run Jest once (CI mode)
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
-
-To build the project for production:
-
-```bash
-npm run build
-# or
-yarn build
-```
-
-To start the production server:
-
-```bash
-npm run start
-# or
-yarn start
-```
-
-## Recent Updates (December 2025)
-
-### Improvements Implemented
-1. ✅ **Mobile Navigation** - Added responsive hamburger menu
-2. ✅ **Contact Form** - Interactive form with validation
-3. ✅ **SEO Optimization** - Meta tags, Open Graph, Twitter Cards
-4. ✅ **Animations** - Smooth fade-in effects for sections
-5. ✅ **Dependencies** - Updated React, Tailwind, and other packages
-6. ✅ **Code Cleanup** - Removed dead code and improved structure
-7. ✅ **PWA Support** - Added manifest and theme colors
-8. ✅ **SEO Files** - robots.txt and sitemap.xml
 
 ## Project Structure
 
-```
+```text
 Raj Portfolio/
+├── __tests__/                  # Jest + React Testing Library tests
 ├── public/
-│   ├── robots.txt              # SEO robots file
-│   ├── sitemap.xml             # Sitemap for search engines
-│   └── site.webmanifest        # PWA manifest
+│   ├── images/                 # Avatar (WebP) and project visuals
+│   ├── favicon.svg             # Dark/gold TJ favicon
+│   ├── og-image.png            # 1200x630 Open Graph preview image
+│   ├── robots.txt              # Search engine crawler rules
+│   ├── site.webmanifest        # PWA manifest
+│   ├── sitemap.xml             # Sitemap
+│   ├── sw.js                   # Service worker
+│   └── Tushar_Jain_Resume.pdf  # Downloadable resume
 ├── src/
 │   ├── components/
-│   │   ├── ContactForm.js      # Contact form with validation
-│   │   ├── Navbar.js           # Navigation with mobile menu
-│   │   ├── ResumeTabs.js       # Resume section tabs
-│   │   └── ...
+│   │   ├── Sidebar.js          # Profile card, contact info, social links
+│   │   ├── TabNav.js           # Accessible desktop/mobile tab navigation
+│   │   └── sections/
+│   │       ├── About.js
+│   │       ├── Resume.js
+│   │       ├── Portfolio.js
+│   │       └── Contact.js
+│   ├── data/
+│   │   ├── projects.js         # Portfolio projects and categories
+│   │   └── skills.js           # Single source of truth for skills
 │   ├── pages/
-│   │   ├── _app.js             # App wrapper
-│   │   ├── _document.js        # HTML document with SEO tags
-│   │   └── index.js            # Main homepage
+│   │   ├── _app.js             # Global layout, metadata & analytics
+│   │   ├── _document.js        # HTML shell, fonts, manifest & SW registration
+│   │   ├── 404.js              # Theme-matched 404 page
+│   │   └── index.js            # Main page with URL-synced tab state
 │   └── styles/
-│       └── globals.css         # Global styles and animations
-├── package.json
-└── README.md
+│       └── globals.css         # Theme CSS variables, card styles & animations
+├── next.config.js
+├── tailwind.config.js
+└── vercel.json
 ```
-
-## Contributing
-
-Feel free to fork this repository and customize it for your own portfolio!
 
 ## License
 
